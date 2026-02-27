@@ -1,0 +1,33 @@
+# Maven
+/target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+/.idea/
+/*.iml
+/.classpath
+/.project
+/.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs, temp
+*.log
+*.tmp
+
+
+# JARs and built artifacts
+*.war
+*.ear
+
+# Eclipse
+.settings/
+bin/
+
+# IntelliJ specific but sometimes useful to keep (not recommended)
+# !.idea/codeStyles/  # <-- расскомментируй только если хочешь явно сохранять кодстайл
+
+# Other
+.vscode/
