@@ -64,27 +64,15 @@ public class MainPage {
         }
     }
 
-    @Step("Проверить видимость заголовка раздела {sectionName}")
-    public boolean isSectionTitleVisible(String sectionName) {
+    @Step("Ожидать активацию вкладки {tabName}")
+    public boolean waitForTabActivation(String tabName) {
         try {
-            By sectionTitleLocator = By.xpath(String.format("//h2[text()='%s']", sectionName));
-            wait.until(ExpectedConditions.visibilityOfElementLocated(sectionTitleLocator));
-            return true;
+            return wait.until(driver -> {
+                WebElement activeTabElement = driver.findElement(activeTab);
+                String actualText = activeTabElement.findElement(By.tagName("span")).getText().trim();
+                return actualText.equals(tabName);
+            });
         } catch (TimeoutException e) {
-            return false;
-        }
-    }
-
-    @Step("Проверить активную вкладку")
-    public boolean isTabActive(String tabName) {
-        try {
-            WebElement activeTabElement = driver.findElement(activeTab);
-            WebElement tabSpan = activeTabElement.findElement(By.tagName("span"));
-            String actualText = tabSpan.getText();
-            Allure.step("Ожидаемый текст: " + tabName + ", Фактический текст: " + actualText);
-            return actualText.equals(tabName);
-        } catch (NoSuchElementException e) {
-            Allure.step("Не удалось найти активную вкладку или span внутри неё");
             return false;
         }
     }
@@ -109,15 +97,23 @@ public class MainPage {
                 Allure.step("Клик по вкладке '" + tabName + "' выполнен через JavaScript");
             }
 
-            wait.until(driver -> {
+            // Ждем активации вкладки
+            boolean isActivated = wait.until(driver -> {
                 try {
                     WebElement activeTabElement = driver.findElement(activeTab);
                     WebElement tabSpan = activeTabElement.findElement(By.tagName("span"));
-                    return tabSpan.getText().equals(tabName);
+                    String actualText = tabSpan.getText();
+                    System.out.println("Ожидаем активацию '" + tabName + "', текущая активная: '" + actualText + "'");
+                    return actualText.equals(tabName);
                 } catch (NoSuchElementException e) {
+                    System.out.println("Не найден элемент активной вкладки");
                     return false;
                 }
             });
+
+            if (!isActivated) {
+                throw new AssertionError("Вкладка '" + tabName + "' не активировалась после клика");
+            }
 
             Allure.step("Вкладка '" + tabName + "' успешно активирована");
 

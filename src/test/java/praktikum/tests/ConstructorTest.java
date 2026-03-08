@@ -26,8 +26,9 @@ public class ConstructorTest extends BaseTest {
     @Test
     @DisplayName("Переход к разделу Булки")
     void testBunsTab() {
+        mainPage.clickFillingsTab();
         mainPage.clickBunsTab();
-        assertTrue(mainPage.isSectionTitleVisible("Булки"),
+        assertTrue(mainPage.waitForTabActivation("Булки"),
                 "Заголовок раздела 'Булки' не отобразился после клика на вкладку");
     }
 
@@ -35,15 +36,16 @@ public class ConstructorTest extends BaseTest {
     @DisplayName("Переход к разделу Соусы")
     void testSaucesTab() {
         mainPage.clickSaucesTab();
-        assertTrue(mainPage.isSectionTitleVisible("Соусы"),
+        assertTrue(mainPage.waitForTabActivation("Соусы"),
                 "Заголовок раздела 'Соусы' не отобразился после клика на вкладку");
     }
 
     @Test
     @DisplayName("Переход к разделу Начинки")
     void testFillingsTab() {
-        mainPage.clickFillingsTab();
-        assertTrue(mainPage.isSectionTitleVisible("Начинки"),
+       mainPage.clickFillingsTab();
+        assertTrue(mainPage.waitForTabActivation("Начинки"),
                 "Заголовок раздела 'Начинки' не отобразился после клика на вкладку");
     }
+
 }

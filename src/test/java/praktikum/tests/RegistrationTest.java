@@ -42,6 +42,8 @@ public class RegistrationTest extends BaseTest {
 
         WebDriverWait wait = new WebDriverWait(driver, Timeouts.DEFAULT_WAIT);
         wait.until(driver -> driver.getCurrentUrl().contains(Config.LOGIN_URL));
+        //получение токена после регистрации
+        loginAndGetToken(user);
 
         loginPage.login(user.getEmail(), user.getPassword());
         wait.until(driver -> mainPage.isUserAuthorized());

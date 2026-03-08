@@ -6,6 +6,7 @@ import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import praktikum.config.Config;
+import praktikum.data.Login;
 import praktikum.data.User;
 
 import static io.restassured.RestAssured.given;
@@ -26,6 +27,15 @@ public class UserAuthApi {
                 .post(Config.REGISTER_ENDPOINT);
     }
 
+    @Step("Авторизоваться через API для получения токена")
+    public static Response loginUser(Login login) {
+        return given()
+                .filters(new AllureRestAssured())
+                .contentType(ContentType.JSON)
+                .body(login)
+                .post(Config.LOGIN_ENDPOINT);
+    }
+
     @Step("Удалить пользователя через API после выполнения теста")
     public Response deleteUser(String accessToken) {
         return given()
@@ -33,4 +43,6 @@ public class UserAuthApi {
                 .header("Authorization", accessToken)
                 .delete(Config.USER_ENDPOINT);
     }
+
+
 }
